@@ -1,0 +1,48 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
+import { useCart } from "../context/CartContext";
+import LanguageSwitcher from "./LanguageSwitcher";
+
+export default function Navbar() {
+  const { t } = useTranslation();
+  const { count } = useCart();
+  const [open, setOpen] = useState(false);
+
+  const close = () => setOpen(false);
+
+  return (
+    <header className="navbar">
+      <div className="navbar__inner">
+        <Link to="/" className="navbar__brand" onClick={close}>
+          {t("brand")}
+        </Link>
+
+        <nav className={`navbar__links ${open ? "navbar__links--open" : ""}`}>
+          <NavLink to="/" end onClick={close}>
+            {t("nav.home")}
+          </NavLink>
+          <NavLink to="/shop" onClick={close}>
+            {t("nav.shop")}
+          </NavLink>
+        </nav>
+
+        <div className="navbar__actions">
+          <LanguageSwitcher />
+          <Link to="/cart" className="navbar__cart" aria-label={t("nav.cart")}>
+            <FiShoppingCart size={22} />
+            {count > 0 && <span className="navbar__cart-badge">{count}</span>}
+          </Link>
+          <button
+            className="navbar__toggle"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Menu"
+          >
+            {open ? <FiX size={24} /> : <FiMenu size={24} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
