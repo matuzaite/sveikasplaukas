@@ -4,6 +4,21 @@
 // product, set its `image` field to an imported asset or URL — the
 // generated placeholder is only used when `image` is null.
 
+import shampooCream from "../assets/products/shampoo-cream.jpg";
+import shampooFans from "../assets/products/shampoo-fans.jpg";
+import shampooBlack from "../assets/products/shampoo-black.jpg";
+import shampooDark from "../assets/products/shampoo-dark.jpg";
+import duoShelf from "../assets/products/duo-shelf.jpg";
+import duoCream from "../assets/products/duo-cream.jpg";
+import duoHands from "../assets/products/duo-hands.jpg";
+import pumpTray from "../assets/products/pump-tray.jpg";
+import pumpLinen from "../assets/products/pump-linen.jpg";
+import pumpWhite from "../assets/products/pump-white.jpg";
+import oilAmber from "../assets/products/oil-amber.jpg";
+import oilApothecary from "../assets/products/oil-apothecary.jpg";
+import bottleGreen from "../assets/products/bottle-green.jpg";
+import bottlesColor from "../assets/products/bottles-color.jpg";
+
 export const categories = [
   { id: "shampoo", name: { lt: "Šampūnai", en: "Shampoos" }, color: "#c9a27d" },
   { id: "conditioner", name: { lt: "Kondicionieriai", en: "Conditioners" }, color: "#8fb3a7" },
@@ -312,6 +327,33 @@ export const products = [
     image: null,
   },
 ];
+
+// Real product photos (Unsplash), mapped by slug. A few are reused across
+// visually similar items. To replace any image, swap the import above.
+const productImages = {
+  "lumiere-repair-shampoo": shampooCream,
+  "botanica-volume-shampoo": shampooFans,
+  "naturelle-sensitive-shampoo": shampooBlack,
+  "silk-co-daily-shampoo": shampooDark,
+  "silk-co-smoothing-conditioner": duoShelf,
+  "lumiere-color-conditioner": duoCream,
+  "keratin-pro-strength-conditioner": duoHands,
+  "keratin-pro-deep-mask": pumpTray,
+  "botanica-hydration-mask": pumpLinen,
+  "argan-gold-hair-oil": oilAmber,
+  "naturelle-repair-serum": oilApothecary,
+  "argan-gold-leave-in": pumpWhite,
+  "silk-co-heat-protect-spray": bottleGreen,
+  "lumiere-styling-mousse": bottlesColor,
+  "botanica-sea-salt-spray": pumpWhite,
+  "keratin-pro-color-chestnut": shampooDark,
+  "keratin-pro-color-blonde": shampooCream,
+  "naturelle-color-black": shampooBlack,
+};
+
+products.forEach((p) => {
+  if (productImages[p.slug]) p.image = productImages[p.slug];
+});
 
 export const getProductBySlug = (slug) => products.find((p) => p.slug === slug);
 export const getCategory = (id) => categories.find((c) => c.id === id);
