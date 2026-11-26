@@ -14,9 +14,26 @@ import "./App.scss";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathname]);
   return null;
+}
+
+function AnimatedRoutes() {
+  const { pathname } = useLocation();
+  return (
+    <main className="page page--enter" key={pathname}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/product/:slug" element={<ProductDetail />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/confirmation" element={<Confirmation />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </main>
+  );
 }
 
 export default function App() {
@@ -25,17 +42,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <Navbar />
-        <main className="page">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/confirmation" element={<Confirmation />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
-        </main>
+        <AnimatedRoutes />
         <Footer />
       </BrowserRouter>
     </CartProvider>

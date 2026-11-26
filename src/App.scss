@@ -4,6 +4,21 @@
   margin: 0 auto;
   padding: 2.5rem 1.5rem 5rem;
   min-height: 60vh;
+
+  &--enter {
+    animation: page-enter 0.45s ease both;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .section {
@@ -93,6 +108,14 @@
   background: rgba(246, 241, 232, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
+  transition: background 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  &--scrolled {
+    background: rgba(246, 241, 232, 0.95);
+    border-bottom-color: transparent;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
 
   &__inner {
     max-width: var(--maxw);
@@ -101,6 +124,12 @@
     display: flex;
     align-items: center;
     gap: 2rem;
+    transition: padding 0.3s ease;
+  }
+
+  &--scrolled &__inner {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
   }
 
   &__brand {
@@ -109,9 +138,14 @@
   }
 
   &__logo {
-    height: 38px;
+    height: 76px;
     width: auto;
     display: block;
+    transition: height 0.3s ease;
+  }
+
+  &--scrolled &__logo {
+    height: 56px;
   }
 
   &__links {
