@@ -10,12 +10,13 @@
   margin-top: 5rem;
 
   &__title {
-    font-size: 0.95rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.01em;
     margin-bottom: 2rem;
     color: var(--color-text);
+    text-align: center;
   }
 }
 
@@ -26,14 +27,13 @@
   justify-content: center;
   gap: 0.6rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 1.8rem;
-  font-size: 0.78rem;
+  border-radius: var(--radius-pill);
+  padding: 0.8rem 1.9rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
-    opacity 0.2s ease;
+    opacity 0.2s ease, transform 0.15s ease;
   background: var(--color-surface);
   color: var(--color-text);
 
@@ -43,7 +43,7 @@
     border-color: var(--color-primary);
 
     &:hover {
-      background: #fff;
+      background: transparent;
       color: var(--color-text);
     }
   }
@@ -59,8 +59,8 @@
   }
 
   &--lg {
-    padding: 1rem 2.4rem;
-    font-size: 0.82rem;
+    padding: 0.95rem 2.5rem;
+    font-size: 0.95rem;
   }
 
   &--block {
@@ -69,13 +69,13 @@
 
   &--icon {
     padding: 0;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
     border: 1px solid var(--color-border);
-    background: #fff;
+    background: transparent;
     color: var(--color-text);
-    border-radius: var(--radius-sm);
+    border-radius: 50%;
 
     &:hover {
       background: var(--color-text);
@@ -90,7 +90,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(246, 241, 232, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
 
@@ -105,9 +105,9 @@
 
   &__brand {
     font-weight: 600;
-    font-size: 1.1rem;
-    text-transform: lowercase;
-    letter-spacing: 0.02em;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
   }
 
   &__links {
@@ -205,29 +205,42 @@
 
 // ===== Hero =====
 .hero {
-  background: var(--color-surface);
-  padding: 7rem 2rem;
+  background: var(--color-dark);
+  color: #f3ece0;
+  padding: 8rem 2rem;
   text-align: center;
   margin: 0 -1.5rem;
+  border-radius: var(--radius);
 
   &__content {
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
 
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 400;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      margin-bottom: 1.75rem;
+      color: #faf5ec;
     }
 
     p {
       font-size: 1.05rem;
-      color: var(--color-muted);
-      margin-bottom: 2.5rem;
+      color: rgba(243, 236, 224, 0.72);
+      margin-bottom: 2.75rem;
       max-width: 520px;
       margin-left: auto;
       margin-right: auto;
+    }
+
+    .btn--primary {
+      background: #f3ece0;
+      color: var(--color-text);
+      border-color: #f3ece0;
+
+      &:hover {
+        background: transparent;
+        color: #f3ece0;
+      }
     }
   }
 }
@@ -336,12 +349,13 @@
     top: 1rem;
     left: 1rem;
     background: var(--color-text);
-    color: #fff;
+    color: #f3ece0;
     font-size: 0.64rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    padding: 0.3rem 0.7rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-pill);
     z-index: 2;
   }
 

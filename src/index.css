@@ -1,19 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
 :root {
-  --color-bg: #ffffff;
-  --color-surface: #f4f3f1;
-  --color-text: #111111;
-  --color-muted: #8c8c8c;
-  --color-primary: #111111;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-bg: #f6f1e8;
+  --color-surface: #ebe3d4;
+  --color-text: #1a1a1a;
+  --color-muted: #8a8075;
+  --color-primary: #1a1a1a;
   --color-primary-dark: #000000;
-  --color-dark: #111111;
-  --color-border: #ececec;
-  --color-danger: #c0493f;
-  --radius: 2px;
-  --radius-sm: 2px;
-  --shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --color-dark: #1a1a1a;
+  --color-accent: #e3c9bb;
+  --color-border: #ddd3c2;
+  --color-danger: #b4493f;
+  --radius: 4px;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+  --shadow: 0 16px 50px rgba(26, 22, 18, 0.1);
+  --shadow-sm: 0 2px 12px rgba(26, 22, 18, 0.06);
   --maxw: 1240px;
 }
 
@@ -28,11 +33,11 @@ body {
 }
 
 body {
-  font-family: "Jost", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--color-text);
   background: var(--color-bg);
   line-height: 1.65;
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -43,7 +48,20 @@ h4 {
   margin: 0;
   line-height: 1.15;
   font-weight: 500;
-  letter-spacing: -0.01em;
+}
+
+/* Editorial serif display headings (bryhel-style) */
+.serif,
+.hero__content h1,
+.section__display,
+.detail__name,
+.cart h1,
+.checkout h1,
+.shop__header h1,
+.confirmation h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 a {
