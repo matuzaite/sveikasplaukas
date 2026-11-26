@@ -104,10 +104,14 @@
   }
 
   &__brand {
-    font-weight: 600;
-    font-size: 1.05rem;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
+    display: flex;
+    align-items: center;
+  }
+
+  &__logo {
+    height: 38px;
+    width: auto;
+    display: block;
   }
 
   &__links {
@@ -1034,7 +1038,7 @@
 
 // ===== Footer =====
 .footer {
-  background: var(--color-text);
+  background: #000000;
   color: #b3b3b3;
   margin-top: 6rem;
 
@@ -1047,12 +1051,11 @@
     gap: 2.5rem;
   }
 
-  &__brand {
-    color: #fff;
-    font-size: 1.3rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    text-transform: lowercase;
+  &__logo {
+    height: 58px;
+    width: auto;
+    display: block;
+    margin-bottom: 1.25rem;
   }
 
   &__col {

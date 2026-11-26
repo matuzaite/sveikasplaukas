@@ -16,7 +16,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar__inner">
         <Link to="/" className="navbar__brand" onClick={close}>
-          {t("brand")}
+          <img src="/logo.svg" alt={t("brand")} className="navbar__logo" />
         </Link>
 
         <nav className={`navbar__links ${open ? "navbar__links--open" : ""}`}>

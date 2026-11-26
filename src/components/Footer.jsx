@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__cols">
         <div className="footer__col">
-          <h3 className="footer__brand">{t("brand")}</h3>
+          <img src="/logo-dark.svg" alt={t("brand")} className="footer__logo" />
           <p>{t("home.heroSubtitle")}</p>
         </div>
         <div className="footer__col">
