@@ -1,8 +1,8 @@
 {
-  "name": "beauty-salon-backend",
+  "name": "sveikas-plaukas-backend",
   "version": "1.0.0",
   "type": "module",
-  "description": "Beauty salon backend server",
+  "description": "Sveikas Plaukas backend server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

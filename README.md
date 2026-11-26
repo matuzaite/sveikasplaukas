@@ -1,4 +1,4 @@
-# Ligitos Grožio Salonas
+# Sveikas Plaukas
 
 React frontend built with [Vite](https://vite.dev/). Tests run on [Vitest](https://vitest.dev/).
 

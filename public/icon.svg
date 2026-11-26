@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sveika plauka">
+<circle cx="128" cy="128" r="128" fill="#000000"/>
+<g transform="translate(128 128) scale(0.62) translate(-64 -142)" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+<path d="M100 30 C 76 4, 20 12, 24 58 C 28 104, 108 118, 102 190 C 97 252, 46 270, 16 246" stroke-width="9"/>
+<path d="M108 40 C 84 12, 28 18, 32 60 C 36 102, 114 120, 108 192 C 104 250, 56 274, 26 262" stroke-width="7"/>
+<path d="M96 24 C 70 0, 16 8, 18 56 C 22 104, 100 116, 96 188 C 92 248, 40 262, 10 232" stroke-width="6"/>
+<path d="M112 50 C 92 22, 36 26, 38 62 C 42 100, 120 122, 114 196 C 110 246, 70 276, 40 278" stroke-width="5"/>
+<path d="M100 30 C 112 26, 120 16, 122 4" stroke-width="4"/>
+<path d="M10 232 C 2 226, -2 216, -2 206" stroke-width="4"/>
+</g>
+</svg>
