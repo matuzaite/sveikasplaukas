@@ -34,6 +34,9 @@ export default function Navbar() {
           <NavLink to="/shop" onClick={close}>
             {t("nav.shop")}
           </NavLink>
+          <NavLink to="/contact" onClick={close}>
+            {t("nav.contact")}
+          </NavLink>
         </nav>
 
         <div className="navbar__actions">

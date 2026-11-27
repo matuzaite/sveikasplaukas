@@ -5,7 +5,7 @@ const resources = {
   lt: {
     translation: {
       brand: "sveikasplaukas",
-      nav: { home: "Pradžia", shop: "Parduotuvė", cart: "Krepšelis" },
+      nav: { home: "Pradžia", shop: "Parduotuvė", cart: "Krepšelis", contact: "Kontaktai" },
       lang: { lt: "LT", en: "EN" },
       home: {
         heroTitle: "Profesionali plaukų priežiūra namuose",
@@ -96,6 +96,54 @@ const resources = {
         shipping: "Pristatymas",
         returns: "Grąžinimai",
         contact: "Kontaktai",
+        followUs: "Sekite mus",
+      },
+      pages: {
+        shipping: {
+          title: "Pristatymas",
+          intro:
+            "Užsakymus siunčiame visoje Lietuvoje. Užsakymai, pateikti iki 14:00 darbo dienomis, paprastai išsiunčiami tą pačią arba kitą darbo dieną.",
+          methodsTitle: "Pristatymo būdai ir kainos",
+          methods: [
+            { name: "Pristatymas į paštomatą", time: "1–2 darbo dienos", price: "2,99 €" },
+            { name: "Pristatymas kurjeriu į namus", time: "1–3 darbo dienos", price: "3,99 €" },
+          ],
+          freeNote: "Nemokamas pristatymas, kai užsakymo suma siekia 30 € ir daugiau.",
+          trackingTitle: "Užsakymo sekimas",
+          tracking:
+            "Išsiuntus prekes, siuntos sekimo numerį atsiųsime el. paštu, nurodytu pateikiant užsakymą.",
+          questionsTitle: "Turite klausimų?",
+          questions: "Susisiekite su mumis",
+        },
+        returns: {
+          title: "Grąžinimai",
+          intro:
+            "Vadovaujantis ES vartotojų teisėmis, turite teisę atsisakyti pirkimo sutarties per 14 kalendorinių dienų nuo prekių gavimo dienos, nenurodydami priežasties.",
+          conditionsTitle: "Grąžinimo sąlygos",
+          conditions: [
+            "Prekė turi būti nenaudota, originalioje pakuotėje.",
+            "Dėl higienos priežasčių kosmetikos ir plaukų priežiūros priemonių (šampūnų, kaukių, aliejų) grąžinti negalime, jei buvo pažeista apsauginė plomba ar atidaryta pakuotė.",
+            "Grąžinimo pašto/siuntimo išlaidas apmoka pirkėjas, išskyrus atvejus, kai prekė buvo pažeista ar netinkama.",
+          ],
+          processTitle: "Kaip grąžinti prekę",
+          process: [
+            "Susisiekite su mumis el. paštu arba WhatsApp ir nurodykite užsakymo numerį.",
+            "Atsiųsime grąžinimo instrukcijas ir adresą.",
+            "Pinigus grąžinsime per 14 dienų nuo prekės gavimo atgal, tuo pačiu mokėjimo būdu, kuriuo buvo atsiskaityta.",
+          ],
+          contactTitle: "Norite grąžinti prekę?",
+          contact: "Susisiekite su mumis",
+        },
+        contact: {
+          title: "Kontaktai",
+          intro: "Turite klausimų apie produktus ar užsakymą? Mielai jums padėsime.",
+          email: "El. paštas",
+          call: "Skambinti",
+          whatsapp: "WhatsApp",
+          viber: "Viber",
+          social: "Socialiniai tinklai",
+          viewProfile: "Peržiūrėti profilį",
+        },
       },
       currency: "€",
     },
@@ -103,7 +151,7 @@ const resources = {
   en: {
     translation: {
       brand: "sveikasplaukas",
-      nav: { home: "Home", shop: "Shop", cart: "Cart" },
+      nav: { home: "Home", shop: "Shop", cart: "Cart", contact: "Contact" },
       lang: { lt: "LT", en: "EN" },
       home: {
         heroTitle: "Professional hair care at home",
@@ -194,6 +242,54 @@ const resources = {
         shipping: "Shipping",
         returns: "Returns",
         contact: "Contact",
+        followUs: "Follow us",
+      },
+      pages: {
+        shipping: {
+          title: "Shipping",
+          intro:
+            "We ship orders throughout Lithuania. Orders placed before 2 PM on business days are usually dispatched the same or the next business day.",
+          methodsTitle: "Shipping methods and prices",
+          methods: [
+            { name: "Parcel locker delivery", time: "1–2 business days", price: "€2.99" },
+            { name: "Courier delivery to your door", time: "1–3 business days", price: "€3.99" },
+          ],
+          freeNote: "Free shipping on orders of €30 or more.",
+          trackingTitle: "Order tracking",
+          tracking:
+            "Once your order ships, we'll email the tracking number to the address you provided at checkout.",
+          questionsTitle: "Have questions?",
+          questions: "Get in touch",
+        },
+        returns: {
+          title: "Returns",
+          intro:
+            "Under EU consumer rights, you may withdraw from your purchase within 14 calendar days of receiving the goods, without giving a reason.",
+          conditionsTitle: "Return conditions",
+          conditions: [
+            "Items must be unused and in their original packaging.",
+            "For hygiene reasons, we cannot accept returns of cosmetics and hair care products (shampoos, masks, oils) once the protective seal has been broken or the packaging opened.",
+            "Return shipping costs are covered by the customer, unless the item was damaged or incorrect.",
+          ],
+          processTitle: "How to return an item",
+          process: [
+            "Contact us by email or WhatsApp with your order number.",
+            "We'll send you return instructions and an address.",
+            "We'll refund you within 14 days of receiving the returned item, using your original payment method.",
+          ],
+          contactTitle: "Need to return something?",
+          contact: "Get in touch",
+        },
+        contact: {
+          title: "Contact",
+          intro: "Have a question about our products or your order? We're happy to help.",
+          email: "Email",
+          call: "Call",
+          whatsapp: "WhatsApp",
+          viber: "Viber",
+          social: "Social media",
+          viewProfile: "View profile",
+        },
       },
       currency: "€",
     },

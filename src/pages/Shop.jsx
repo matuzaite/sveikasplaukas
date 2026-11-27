@@ -5,6 +5,7 @@ import { products, priceBounds } from "../data/products";
 import { localized } from "../utils";
 import Filters from "../components/Filters";
 import ProductCard from "../components/ProductCard";
+import SortSelect from "../components/SortSelect";
 
 const bounds = priceBounds();
 
@@ -78,18 +79,19 @@ export default function Shop() {
           <span className="shop__count">
             {t("shop.results", { count: visible.length })}
           </span>
-          <label className="shop__sort">
-            {t("shop.sort")}:
-            <select
+          <div className="shop__sort">
+            <span>{t("shop.sort")}:</span>
+            <SortSelect
               value={filters.sort}
-              onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value }))}
-            >
-              <option value="featured">{t("shop.sortFeatured")}</option>
-              <option value="priceAsc">{t("shop.sortPriceAsc")}</option>
-              <option value="priceDesc">{t("shop.sortPriceDesc")}</option>
-              <option value="rating">{t("shop.sortRating")}</option>
-            </select>
-          </label>
+              onChange={(sort) => setFilters((f) => ({ ...f, sort }))}
+              options={[
+                { value: "featured", label: t("shop.sortFeatured") },
+                { value: "priceAsc", label: t("shop.sortPriceAsc") },
+                { value: "priceDesc", label: t("shop.sortPriceDesc") },
+                { value: "rating", label: t("shop.sortRating") },
+              ]}
+            />
+          </div>
         </div>
       </div>
 
