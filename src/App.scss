@@ -1,9 +1,10 @@
 // ===== Layout =====
 .page {
+  width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 2.5rem 1.5rem 5rem;
-  min-height: 60vh;
+  flex: 1 0 auto;
 
   &--enter {
     animation: page-enter 0.45s ease both;
@@ -54,11 +55,12 @@
 
   &--primary {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-text);
     border-color: var(--color-primary);
 
     &:hover {
-      background: transparent;
+      background: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
       color: var(--color-text);
     }
   }
@@ -105,16 +107,16 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(246, 241, 232, 0.85);
+  background: rgba(51, 63, 72, 0.75);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background 0.3s ease, box-shadow 0.3s ease,
     border-color 0.3s ease;
 
   &--scrolled {
-    background: rgba(246, 241, 232, 0.95);
+    background: rgba(51, 63, 72, 0.85);
     border-bottom-color: transparent;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
   }
 
   &__inner {
@@ -158,17 +160,17 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--color-muted);
+      color: rgba(255, 255, 255, 0.72);
       padding-bottom: 2px;
       border-bottom: 1px solid transparent;
 
       &:hover {
-        color: var(--color-text);
+        color: #fff;
       }
 
       &.active {
-        color: var(--color-text);
-        border-bottom-color: var(--color-text);
+        color: #fff;
+        border-bottom-color: var(--color-primary);
       }
     }
   }
@@ -184,7 +186,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    color: var(--color-text);
+    color: #fff;
 
     &:hover {
       opacity: 0.6;
@@ -195,8 +197,8 @@
     position: absolute;
     top: -8px;
     right: -10px;
-    background: var(--color-text);
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-text);
     font-size: 0.68rem;
     font-weight: 600;
     min-width: 17px;
@@ -211,7 +213,7 @@
     display: none;
     background: none;
     border: none;
-    color: var(--color-text);
+    color: #fff;
   }
 }
 
@@ -225,19 +227,19 @@
   button {
     background: none;
     border: none;
-    color: var(--color-muted);
+    color: rgba(255, 255, 255, 0.6);
     font-weight: 500;
     padding: 0.2rem 0.3rem;
 
     &.active {
-      color: var(--color-text);
+      color: #fff;
       text-decoration: underline;
       text-underline-offset: 4px;
     }
   }
 
   .lang-divider {
-    color: var(--color-border);
+    color: rgba(255, 255, 255, 0.35);
   }
 }
 
@@ -271,13 +273,14 @@
     }
 
     .btn--primary {
-      background: #f3ece0;
+      background: var(--color-primary);
       color: var(--color-text);
-      border-color: #f3ece0;
+      border-color: var(--color-primary);
 
       &:hover {
-        background: transparent;
-        color: #f3ece0;
+        background: var(--color-primary-dark);
+        border-color: var(--color-primary-dark);
+        color: var(--color-text);
       }
     }
   }
@@ -288,7 +291,9 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
   margin-top: 3rem;
-  border: 1px solid var(--color-border);
+  background: var(--color-accent);
+  border-radius: var(--radius);
+  overflow: hidden;
 
   .perk {
     display: flex;
@@ -300,9 +305,10 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     text-align: center;
+    color: var(--color-text);
 
     &:not(:last-child) {
-      border-right: 1px solid var(--color-border);
+      border-right: 1px solid rgba(51, 63, 72, 0.14);
     }
 
     svg {
@@ -315,7 +321,8 @@
 // ===== Category grid =====
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  // All category options fit on a single row on desktop.
+  grid-template-columns: repeat(6, 1fr);
   gap: 1px;
   background: var(--color-border);
   border: 1px solid var(--color-border);
@@ -325,15 +332,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2rem 1.75rem;
+  gap: 0.5rem;
+  padding: 1.4rem 1rem;
   background: #fff;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   transition: background 0.25s ease, color 0.25s ease;
 
   svg {
+    flex-shrink: 0;
     transition: transform 0.25s ease;
   }
 
@@ -504,6 +513,74 @@
     color: var(--color-muted);
     background: var(--color-surface);
   }
+
+  // Search + compact filter/sort controls, shown only on narrow screens (see
+  // the responsive block below). Hidden on desktop.
+  &__mobilebar {
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__search {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-text);
+    }
+  }
+
+  &__mobilecontrols {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  &__mobilebtn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-text);
+      outline: none;
+    }
+  }
+
+  &__mobilesort {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-muted);
+
+    .sortselect {
+      flex: 1;
+    }
+
+    .sortselect__trigger {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
 }
 
 .sortselect {
@@ -575,7 +652,7 @@
 
     &--active {
       background: var(--color-primary);
-      color: #fff;
+      color: var(--color-text);
 
       &:hover {
         background: var(--color-primary);
@@ -1148,8 +1225,8 @@
 
 // ===== Footer =====
 .footer {
-  background: #000000;
-  color: #b3b3b3;
+  background: var(--color-dark);
+  color: #c4c9cd;
   margin-top: 6rem;
 
   &__cols {
@@ -1447,8 +1524,23 @@
   .shop__layout {
     grid-template-columns: 1fr;
   }
+  .shop__sort--desktop {
+    display: none;
+  }
+  .shop__mobilebar {
+    display: flex;
+  }
   .filters {
     position: static;
+    display: none;
+  }
+  .filters--open {
+    display: flex;
+  }
+  // Search lives in the always-visible mobile bar, so hide the duplicate
+  // search field inside the collapsible filter panel.
+  .filters__group--search {
+    display: none;
   }
   .detail__main {
     grid-template-columns: 1fr;
@@ -1458,17 +1550,23 @@
   .checkout__layout {
     grid-template-columns: 1fr;
   }
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 680px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .navbar__links {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     flex-direction: column;
-    background: #fff;
-    border-bottom: 1px solid var(--color-border);
+    background: var(--color-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding: 1.25rem 1.5rem;
     gap: 1rem;
     margin-left: 0;
@@ -1522,5 +1620,161 @@
   }
   .footer__col {
     align-items: center;
+  }
+}
+
+// ===== Seller details card (Terms / Rekvizitai page) =====
+.seller-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  overflow: hidden;
+  margin: 1rem 0 0.5rem;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1rem;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--color-border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      color: var(--color-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    strong {
+      font-weight: 500;
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+}
+
+// ===== Strong note (e.g. hygiene exclusion) =====
+.static-page__note--strong {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-danger);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+}
+
+// ===== Model withdrawal form block =====
+.withdrawal-form {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  background: var(--color-surface);
+
+  p {
+    margin: 0.35rem 0;
+    font-size: 0.92rem;
+  }
+}
+
+// ===== Cookie consent banner =====
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: var(--color-dark);
+  color: #e8e8e8;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+  animation: cookie-rise 0.4s ease both;
+
+  &__inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__text {
+    flex: 1;
+
+    strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #b8b8b8;
+    }
+
+    a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    padding: 0.65rem 1.4rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: #e8e8e8;
+    border-color: rgba(255, 255, 255, 0.3);
+
+    &:hover {
+      border-color: #fff;
+      color: #fff;
+    }
+  }
+
+  @media (max-width: 640px) {
+    &__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+    }
+
+    &__actions {
+      justify-content: stretch;
+
+      .btn {
+        flex: 1;
+      }
+    }
+  }
+}
+
+@keyframes cookie-rise {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }

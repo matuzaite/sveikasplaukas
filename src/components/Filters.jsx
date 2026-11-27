@@ -1,8 +1,10 @@
+"use client";
+
 import { useTranslation } from "react-i18next";
 import { categories, brands } from "../data/products";
 import { localized } from "../utils";
 
-export default function Filters({ filters, setFilters, bounds, onClear }) {
+export default function Filters({ filters, setFilters, bounds, onClear, open = false, id }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "lt";
 
@@ -17,8 +19,8 @@ export default function Filters({ filters, setFilters, bounds, onClear }) {
   const update = (key, value) => setFilters((f) => ({ ...f, [key]: value }));
 
   return (
-    <aside className="filters">
-      <div className="filters__group">
+    <aside id={id} className={`filters ${open ? "filters--open" : ""}`}>
+      <div className="filters__group filters__group--search">
         <label className="filters__label" htmlFor="search">
           {t("shop.search")}
         </label>

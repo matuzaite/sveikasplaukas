@@ -1,23 +1,23 @@
 // Catalog data for the hair-products shop.
 // Each product has bilingual (lt/en) name + description so the whole
 // catalog translates with the language switch. To use a real photo for a
-// product, set its `image` field to an imported asset or URL — the
+// product, set its `image` field to a path under /public or a URL — the
 // generated placeholder is only used when `image` is null.
 
-import shampooCream from "../assets/products/shampoo-cream.jpg";
-import shampooFans from "../assets/products/shampoo-fans.jpg";
-import shampooBlack from "../assets/products/shampoo-black.jpg";
-import shampooDark from "../assets/products/shampoo-dark.jpg";
-import duoShelf from "../assets/products/duo-shelf.jpg";
-import duoCream from "../assets/products/duo-cream.jpg";
-import duoHands from "../assets/products/duo-hands.jpg";
-import pumpTray from "../assets/products/pump-tray.jpg";
-import pumpLinen from "../assets/products/pump-linen.jpg";
-import pumpWhite from "../assets/products/pump-white.jpg";
-import oilAmber from "../assets/products/oil-amber.jpg";
-import oilApothecary from "../assets/products/oil-apothecary.jpg";
-import bottleGreen from "../assets/products/bottle-green.jpg";
-import bottlesColor from "../assets/products/bottles-color.jpg";
+const shampooCream = "/products/shampoo-cream.jpg";
+const shampooFans = "/products/shampoo-fans.jpg";
+const shampooBlack = "/products/shampoo-black.jpg";
+const shampooDark = "/products/shampoo-dark.jpg";
+const duoShelf = "/products/duo-shelf.jpg";
+const duoCream = "/products/duo-cream.jpg";
+const duoHands = "/products/duo-hands.jpg";
+const pumpTray = "/products/pump-tray.jpg";
+const pumpLinen = "/products/pump-linen.jpg";
+const pumpWhite = "/products/pump-white.jpg";
+const oilAmber = "/products/oil-amber.jpg";
+const oilApothecary = "/products/oil-apothecary.jpg";
+const bottleGreen = "/products/bottle-green.jpg";
+const bottlesColor = "/products/bottles-color.jpg";
 
 export const categories = [
   { id: "shampoo", name: { lt: "Šampūnai", en: "Shampoos" }, color: "#c9a27d" },

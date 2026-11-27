@@ -95,8 +95,18 @@ const resources = {
         info: "Informacija",
         shipping: "Pristatymas",
         returns: "Grąžinimai",
+        terms: "Pirkimo taisyklės",
+        privacy: "Privatumo politika",
         contact: "Kontaktai",
+        details: "Rekvizitai",
         followUs: "Sekite mus",
+      },
+      cookies: {
+        title: "Slapukai",
+        text: "Būtinus slapukus naudojame, kad svetainė veiktų. Analitinius ir rinkodaros slapukus įjungsime tik su jūsų sutikimu.",
+        more: "Plačiau",
+        accept: "Sutinku su visais",
+        reject: "Tik būtini",
       },
       pages: {
         shipping: {
@@ -143,6 +153,108 @@ const resources = {
           viber: "Viber",
           social: "Socialiniai tinklai",
           viewProfile: "Peržiūrėti profilį",
+        },
+        terms: {
+          title: "Pirkimo–pardavimo taisyklės",
+          intro:
+            "Šios taisyklės nustato pirkėjo ir pardavėjo teises, pareigas bei atsakomybę perkant prekes šioje elektroninėje parduotuvėje. Pateikdami užsakymą patvirtinate, kad susipažinote su taisyklėmis ir jų laikysitės.",
+          sellerTitle: "Pardavėjo duomenys",
+          sellerName: "Pavadinimas",
+          sellerCode: "Įmonės kodas",
+          sellerAddress: "Adresas",
+          sellerVat: "PVM kodas",
+          sellerEmail: "El. paštas",
+          sellerPhone: "Telefonas",
+          pricesTitle: "Kainos",
+          prices:
+            "Visos prekių kainos nurodytos eurais (€) su įskaičiuotu PVM. Pristatymo mokestis skaičiuojamas atskirai ir aiškiai parodomas krepšelyje bei užsakymo apmokėjimo lange prieš patvirtinant užsakymą.",
+          orderingTitle: "Užsakymas ir sutarties sudarymas",
+          ordering:
+            "Užsakymas laikomas pateiktu, kai pirkėjas suformuoja krepšelį, nurodo pristatymo duomenis ir patvirtina užsakymą. Pirkimo–pardavimo sutartis įsigalioja nuo užsakymo patvirtinimo momento.",
+          paymentTitle: "Apmokėjimas",
+          payment:
+            "Už prekes atsiskaitoma užsakymo pateikimo metu pasirinktu mokėjimo būdu. Užsakymas pradedamas vykdyti gavus apmokėjimą.",
+          deliveryTitle: "Pristatymas",
+          delivery:
+            "Prekės pristatomos visoje Lietuvoje. Pristatymo būdai, terminai ir kainos nurodyti skiltyje",
+          deliveryLink: "Pristatymas",
+          withdrawalTitle: "Teisė atsisakyti sutarties (14 dienų)",
+          withdrawal:
+            "Vartotojas turi teisę, nenurodydamas priežasties, per 14 kalendorinių dienų nuo prekių gavimo dienos atsisakyti pirkimo–pardavimo sutarties. Apie sprendimą atsisakyti sutarties pirkėjas praneša el. paštu arba pateikdamas pavyzdinę atsisakymo formą.",
+          hygiene:
+            "Svarbu: vadovaujantis ES Vartotojų teisių direktyva (2011/83/ES) ir LR civiliniu kodeksu, teisė atsisakyti sutarties netaikoma supakuotoms higienos ir sveikatos apsaugos prekėms (šampūnams, kaukėms, aliejams ir kitai plaukų priežiūros kosmetikai), jeigu po pristatymo buvo pažeista apsauginė plomba ar atidaryta pakuotė.",
+          withdrawalForm:
+            "Pavyzdinę sutarties atsisakymo formą rasite žemiau arba VVTAT svetainėje",
+          returnsLinkIntro: "Grąžinimo tvarka aprašyta skiltyje",
+          returnsLink: "Grąžinimai",
+          guaranteeTitle: "Prekių kokybės garantija (2 metai)",
+          guarantee:
+            "Prekėms taikoma įstatyminė 2 metų kokybės garantija. Pirkėjas turi teisę į nemokamą netinkamos kokybės ar sutarties neatitinkančios prekės pakeitimą, taisymą, kainos sumažinimą arba sumokėtų pinigų grąžinimą teisės aktų nustatyta tvarka.",
+          complaintsTitle: "Skundai ir ginčų sprendimas",
+          complaints:
+            "Pretenzijas dėl prekių kokybės ar užsakymo pateikite el. paštu – atsakysime per 14 dienų. Jei ginčo nepavyksta išspręsti taikiai, vartotojas gali kreiptis į:",
+          disputeBodies: [
+            "Valstybinę vartotojų teisių apsaugos tarnybą (VVTAT), Vilniaus g. 25, Vilnius, www.vvtat.lt;",
+            "Elektroninę ginčų sprendimo (EGS) platformą: ec.europa.eu/odr.",
+          ],
+          formTitle: "Pavyzdinė sutarties atsisakymo forma",
+          formNote:
+            "Užpildykite ir atsiųskite šią formą tik tuo atveju, jei norite atsisakyti sutarties.",
+          formLines: [
+            "Kam: [pardavėjo pavadinimas, adresas, el. paštas]",
+            "Aš / mes pranešu / pranešame, kad atsisakau / atsisakome pirkimo–pardavimo sutarties dėl šių prekių:",
+            "Užsakymo data / gavimo data:",
+            "Vartotojo vardas, pavardė:",
+            "Vartotojo adresas:",
+            "Vartotojo parašas (jei forma pateikiama popierine forma):",
+            "Data:",
+          ],
+        },
+        privacy: {
+          title: "Privatumo politika",
+          intro:
+            "Ši privatumo politika paaiškina, kaip renkame, naudojame ir saugome jūsų asmens duomenis pagal Bendrąjį duomenų apsaugos reglamentą (BDAR).",
+          controllerTitle: "Duomenų valdytojas",
+          dataTitle: "Kokius duomenis renkame",
+          data: [
+            "Kontaktinius duomenis: vardą, pavardę, el. paštą, telefono numerį;",
+            "Pristatymo duomenis: adresą, miestą, pašto kodą, šalį;",
+            "Užsakymų duomenis: pirktas prekes, sumas, datas;",
+            "Techninius duomenis: IP adresą ir slapukų informaciją.",
+          ],
+          purposesTitle: "Kokiais tikslais tvarkome duomenis",
+          purposes: [
+            "Užsakymams vykdyti ir prekėms pristatyti (sutarties vykdymas);",
+            "Buhalterinei apskaitai ir teisinėms prievolėms (teisinė prievolė);",
+            "Klientų aptarnavimui ir užklausoms atsakyti (teisėtas interesas);",
+            "Naujienlaiškiams siųsti – tik gavus aiškų sutikimą (sutikimas).",
+          ],
+          retentionTitle: "Duomenų saugojimo laikotarpis",
+          retention:
+            "Užsakymų ir apskaitos duomenis saugome teisės aktų nustatytą laikotarpį (iki 10 metų). Rinkodaros tikslais tvarkomus duomenis saugome iki sutikimo atšaukimo.",
+          recipientsTitle: "Kam teikiame duomenis",
+          recipients:
+            "Duomenis teikiame tik tiek, kiek būtina: kurjerių ir paštomatų paslaugų teikėjams, mokėjimų tarpininkams bei apskaitos paslaugų teikėjams. Duomenų neparduodame tretiesiems asmenims.",
+          rightsTitle: "Jūsų teisės",
+          rights: [
+            "Susipažinti su savo duomenimis ir juos ištaisyti;",
+            "Prašyti ištrinti duomenis („teisė būti pamirštam“);",
+            "Apriboti arba nesutikti su duomenų tvarkymu;",
+            "Atšaukti sutikimą bet kuriuo metu;",
+            "Į duomenų perkeliamumą.",
+          ],
+          rightsNote:
+            "Dėl savo teisių kreipkitės el. paštu. Taip pat turite teisę pateikti skundą Valstybinei duomenų apsaugos inspekcijai (vdai.lrv.lt).",
+          cookiesTitle: "Slapukai",
+          cookies:
+            "Naudojame būtinus slapukus, reikalingus svetainės veikimui (pvz., krepšeliui ir kalbos pasirinkimui). Analitinius ir rinkodaros slapukus įjungiame tik gavę jūsų sutikimą per slapukų juostą. Sutikimą galite bet kada pakeisti išvalę naršyklės duomenis.",
+          newsletterTitle: "Naujienlaiškiai",
+          newsletter:
+            "Naujienlaiškius ir rinkodaros pranešimus siunčiame tik gavę aiškų jūsų sutikimą. Sutikimą galite atšaukti bet kuriuo metu paspaudę atsisakymo nuorodą laiške arba parašę mums el. paštu.",
+        },
+        details: {
+          title: "Rekvizitai",
+          intro: "Čia rasite įmonės registracijos ir kontaktinius duomenis.",
         },
       },
       currency: "€",
@@ -241,8 +353,18 @@ const resources = {
         info: "Information",
         shipping: "Shipping",
         returns: "Returns",
+        terms: "Terms & conditions",
+        privacy: "Privacy policy",
         contact: "Contact",
+        details: "Company details",
         followUs: "Follow us",
+      },
+      cookies: {
+        title: "Cookies",
+        text: "We use essential cookies to make the site work. Analytics and marketing cookies are only enabled with your consent.",
+        more: "Learn more",
+        accept: "Accept all",
+        reject: "Essential only",
       },
       pages: {
         shipping: {
@@ -290,17 +412,120 @@ const resources = {
           social: "Social media",
           viewProfile: "View profile",
         },
+        terms: {
+          title: "Terms & conditions",
+          intro:
+            "These terms set out the rights, obligations and responsibilities of the buyer and the seller when purchasing goods in this online shop. By placing an order you confirm that you have read and accept these terms.",
+          sellerTitle: "Seller details",
+          sellerName: "Name",
+          sellerCode: "Company code",
+          sellerAddress: "Address",
+          sellerVat: "VAT code",
+          sellerEmail: "Email",
+          sellerPhone: "Phone",
+          pricesTitle: "Prices",
+          prices:
+            "All prices are shown in euros (€) and include VAT. Delivery charges are calculated separately and shown clearly in the cart and at checkout before you confirm your order.",
+          orderingTitle: "Ordering and contract",
+          ordering:
+            "An order is considered placed once the buyer has filled the cart, provided delivery details and confirmed the order. The purchase contract takes effect from the moment the order is confirmed.",
+          paymentTitle: "Payment",
+          payment:
+            "Payment is made at the time of ordering using the selected payment method. Orders are processed once payment is received.",
+          deliveryTitle: "Delivery",
+          delivery:
+            "We ship throughout Lithuania. Delivery methods, times and prices are listed under",
+          deliveryLink: "Shipping",
+          withdrawalTitle: "Right of withdrawal (14 days)",
+          withdrawal:
+            "Consumers have the right to withdraw from the purchase contract within 14 calendar days of receiving the goods, without giving a reason. To do so, notify us by email or by submitting the model withdrawal form.",
+          hygiene:
+            "Important: under the EU Consumer Rights Directive (2011/83/EU) and the Lithuanian Civil Code, the right of withdrawal does not apply to sealed hygiene and health-protection goods (shampoos, masks, oils and other hair-care cosmetics) if the protective seal has been broken or the packaging opened after delivery.",
+          withdrawalForm:
+            "You can find the model withdrawal form below or on the VVTAT website",
+          returnsLinkIntro: "The return procedure is described under",
+          returnsLink: "Returns",
+          guaranteeTitle: "Legal guarantee (2 years)",
+          guarantee:
+            "Goods are covered by a statutory 2-year legal guarantee. The buyer is entitled to a free replacement, repair, price reduction or refund for defective or non-conforming goods in accordance with the law.",
+          complaintsTitle: "Complaints and dispute resolution",
+          complaints:
+            "Submit complaints about product quality or your order by email — we will respond within 14 days. If a dispute cannot be resolved amicably, consumers may contact:",
+          disputeBodies: [
+            "The State Consumer Rights Protection Authority (VVTAT), Vilniaus g. 25, Vilnius, www.vvtat.lt;",
+            "The EU Online Dispute Resolution (ODR) platform: ec.europa.eu/odr.",
+          ],
+          formTitle: "Model withdrawal form",
+          formNote:
+            "Complete and return this form only if you wish to withdraw from the contract.",
+          formLines: [
+            "To: [seller name, address, email]",
+            "I / we hereby give notice that I / we withdraw from the contract of sale of the following goods:",
+            "Ordered on / received on:",
+            "Name of consumer:",
+            "Address of consumer:",
+            "Signature of consumer (only if this form is submitted on paper):",
+            "Date:",
+          ],
+        },
+        privacy: {
+          title: "Privacy policy",
+          intro:
+            "This privacy policy explains how we collect, use and protect your personal data in accordance with the General Data Protection Regulation (GDPR).",
+          controllerTitle: "Data controller",
+          dataTitle: "What data we collect",
+          data: [
+            "Contact details: name, surname, email, phone number;",
+            "Delivery details: address, city, postal code, country;",
+            "Order details: purchased items, amounts, dates;",
+            "Technical data: IP address and cookie information.",
+          ],
+          purposesTitle: "Why we process your data",
+          purposes: [
+            "To fulfil orders and deliver goods (performance of a contract);",
+            "For accounting and legal obligations (legal obligation);",
+            "For customer service and responding to enquiries (legitimate interest);",
+            "To send newsletters — only with your explicit consent (consent).",
+          ],
+          retentionTitle: "How long we keep your data",
+          retention:
+            "Order and accounting data are kept for the period required by law (up to 10 years). Data processed for marketing is kept until you withdraw your consent.",
+          recipientsTitle: "Who we share data with",
+          recipients:
+            "We share data only as necessary: with courier and parcel-locker providers, payment intermediaries and accounting service providers. We never sell your data to third parties.",
+          rightsTitle: "Your rights",
+          rights: [
+            "To access and rectify your data;",
+            "To request erasure (the “right to be forgotten”);",
+            "To restrict or object to processing;",
+            "To withdraw consent at any time;",
+            "To data portability.",
+          ],
+          rightsNote:
+            "To exercise your rights, contact us by email. You also have the right to lodge a complaint with the State Data Protection Inspectorate (vdai.lrv.lt).",
+          cookiesTitle: "Cookies",
+          cookies:
+            "We use essential cookies required for the site to work (e.g. the cart and language choice). Analytics and marketing cookies are only enabled after you consent via the cookie banner. You can change your choice at any time by clearing your browser data.",
+          newsletterTitle: "Newsletters",
+          newsletter:
+            "We only send newsletters and marketing messages with your explicit consent. You can withdraw consent at any time via the unsubscribe link in the email or by contacting us.",
+        },
+        details: {
+          title: "Company details",
+          intro: "Here you'll find our company registration and contact details.",
+        },
       },
       currency: "€",
     },
   },
 };
 
-const saved = typeof localStorage !== "undefined" ? localStorage.getItem("lang") : null;
-
+// Always initialise with Lithuanian so the server and the first client render
+// match (avoids a hydration mismatch). The visitor's saved language is applied
+// after mount in app/providers.jsx.
 i18n.use(initReactI18next).init({
   resources,
-  lng: saved || "lt",
+  lng: "lt",
   fallbackLng: "lt",
   interpolation: { escapeValue: false },
 });

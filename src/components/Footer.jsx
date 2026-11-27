@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { FiInstagram, FiFacebook } from "react-icons/fi";
 
@@ -22,18 +24,21 @@ export default function Footer() {
       </svg>
       <div className="footer__cols">
         <div className="footer__col">
-          <img src="/logo-dark.svg" alt={t("brand")} className="footer__logo" />
+          <img src="/logo-footer.svg" alt={t("brand")} className="footer__logo" />
         </div>
         <div className="footer__col">
           <h4>{t("footer.shop")}</h4>
-          <Link to="/shop">{t("nav.shop")}</Link>
-          <Link to="/cart">{t("nav.cart")}</Link>
+          <Link href="/shop">{t("nav.shop")}</Link>
+          <Link href="/cart">{t("nav.cart")}</Link>
         </div>
         <div className="footer__col">
           <h4>{t("footer.info")}</h4>
-          <Link to="/shipping">{t("footer.shipping")}</Link>
-          <Link to="/returns">{t("footer.returns")}</Link>
-          <Link to="/contact">{t("footer.contact")}</Link>
+          <Link href="/shipping">{t("footer.shipping")}</Link>
+          <Link href="/returns">{t("footer.returns")}</Link>
+          <Link href="/terms">{t("footer.terms")}</Link>
+          <Link href="/privacy">{t("footer.privacy")}</Link>
+          <Link href="/rekvizitai">{t("footer.details")}</Link>
+          <Link href="/contact">{t("footer.contact")}</Link>
         </div>
         <div className="footer__col">
           <h4>{t("footer.followUs")}</h4>

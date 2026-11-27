@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { FiChevronDown, FiCheck } from "react-icons/fi";
 

@@ -4,15 +4,15 @@
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 
-  --color-bg: #f6f1e8;
-  --color-surface: #ebe3d4;
-  --color-text: #1a1a1a;
-  --color-muted: #8a8075;
-  --color-primary: #1a1a1a;
-  --color-primary-dark: #000000;
-  --color-dark: #1a1a1a;
-  --color-accent: #e3c9bb;
-  --color-border: #ddd3c2;
+  --color-bg: #ffffff;
+  --color-surface: #f2f1ea;
+  --color-text: #333f48;
+  --color-muted: #6c767d;
+  --color-primary: #f7ae31;
+  --color-primary-dark: #e49a1e;
+  --color-dark: #333f48;
+  --color-accent: #f9e4af;
+  --color-border: #e5e2d7;
   --color-danger: #b4493f;
   --radius: 4px;
   --radius-sm: 4px;
@@ -34,6 +34,14 @@ html,
 body {
   margin: 0;
   padding: 0;
+}
+
+/* Sticky footer: the body is the flex column (Next.js renders directly into
+   <body>, there is no #root wrapper). The .page main grows to fill space. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 @media (prefers-reduced-motion: reduce) {

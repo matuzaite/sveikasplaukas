@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { FiShoppingCart, FiStar } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
@@ -12,7 +14,7 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="product-card">
-      <Link to={`/product/${product.slug}`} className="product-card__media">
+      <Link href={`/product/${product.slug}`} className="product-card__media">
         {product.badge && (
           <span className="product-card__badge">{localized(product.badge, lang)}</span>
         )}
@@ -20,7 +22,7 @@ export default function ProductCard({ product }) {
       </Link>
       <div className="product-card__body">
         <span className="product-card__brand">{product.brand}</span>
-        <Link to={`/product/${product.slug}`} className="product-card__name">
+        <Link href={`/product/${product.slug}`} className="product-card__name">
           {localized(product.name, lang)}
         </Link>
         <div className="product-card__meta">
